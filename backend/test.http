@@ -1,0 +1,109 @@
+### LOGIN
+# Login as admin user (creates session cookie)
+POST http://localhost:3000/api/v1/login
+Content-Type: application/json
+
+{
+  "userId": "admin",
+  "password": "admin123"
+}
+
+### ME
+# Check if you are logged in
+GET http://localhost:3000/api/v1/me
+
+### LOGOUT
+# Logout (destroys session)
+GET http://localhost:3000/api/v1/logout
+
+
+### HEALTH
+# Check backend status
+GET http://localhost:3000/api/v1/health
+
+### MONITOR
+GET http://localhost:3000/api/v1/monitor
+
+# -------------------------
+# PATIENTS (CRUD)
+# -------------------------
+
+### PATIENTS - GET ALL
+# Get all patients
+GET http://localhost:3000/api/v1/patients
+
+### PATIENTS - CREATE
+# Create a new patient (needs login)
+POST http://localhost:3000/api/v1/patients
+Content-Type: application/json
+
+{
+  "externalPatientId": 999,
+  "age": 40,
+  "gender": "female",
+  "weightKg": 70.5,
+  "heightM": 1.65
+}
+
+### PATIENTS - GET ONE
+# Get one patient by Mongo _id (replace ID)
+GET http://localhost:3000/api/v1/patients/PUT_PATIENT_ID_HERE
+
+### PATIENTS - UPDATE
+# Update a patient by Mongo _id (needs login)
+PUT http://localhost:3000/api/v1/patients/PUT_PATIENT_ID_HERE
+Content-Type: application/json
+
+{
+  "age": 41,
+  "weightKg": 72.2
+}
+
+### PATIENTS - DELETE
+# Delete a patient by Mongo _id (needs login)
+DELETE http://localhost:3000/api/v1/patients/PUT_PATIENT_ID_HERE
+
+
+# -------------------------
+# VITALS (CRUD)
+# -------------------------
+
+### VITALS - GET ALL
+# Get all vitals (patient is populated)
+GET http://localhost:3000/api/v1/vitals
+
+### VITALS - CREATE
+# Create a vital for a patient (needs login)
+# patient must be a Mongo _id from patients list
+POST http://localhost:3000/api/v1/vitals
+Content-Type: application/json
+
+{
+  "patient": "PUT_PATIENT_ID_HERE",
+  "heartRate": 66,
+  "respiratoryRate": 14,
+  "systolicBP": 120,
+  "diastolicBP": 80,
+  "temperatureC": 36.55,
+  "oxygenSaturation": 97.25
+}
+
+### VITALS - GET ONE
+# Get one vital by Mongo _id (replace ID)
+GET http://localhost:3000/api/v1/vitals/PUT_VITAL_ID_HERE
+
+### VITALS - UPDATE
+# Update a vital by Mongo _id (needs login)
+PUT http://localhost:3000/api/v1/vitals/PUT_VITAL_ID_HERE
+Content-Type: application/json
+
+{
+  "temperatureC": 36.70,
+  "oxygenSaturation": 98.10
+}
+
+### VITALS - DELETE
+# Delete a vital by Mongo _id (needs login)
+DELETE http://localhost:3000/api/v1/vitals/PUT_VITAL_ID_HERE
+
+

@@ -1,0 +1,227 @@
+/* ===== Global reset ===== */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  /* Theme */
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --text: #1f2a2e;
+  --muted: #60727a;
+
+  /* Green primary */
+  --primary: #1f8a5b;
+  --primary-hover: #176a46;
+
+  /* Accent (your pink, but softer) */
+  --accent: #d71f6f;
+  --accent-hover: #b81459;
+
+  /* Borders + shadows */
+  --border: #d7dee3;
+  --shadow: 0 10px 26px rgba(16, 24, 40, 0.10);
+  --shadow-soft: 0 6px 16px rgba(16, 24, 40, 0.08);
+
+  /* Radius */
+  --radius: 10px;
+}
+
+/* ===== Page base ===== */
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+}
+
+/* Optional: nicer content spacing if you want */
+main, .page {
+  padding: 16px;
+}
+
+/* ===== Headings ===== */
+h1, h2, h3 {
+  margin-top: 0;
+  margin-bottom: 14px;
+  color: #0f3d2e;
+}
+
+h2 {
+  font-size: 22px;
+}
+
+h3 {
+  font-size: 16px;
+  color: #124a37;
+}
+
+/* ===== Links ===== */
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Buttons ===== */
+button {
+  padding: 9px 14px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: #eef2f4;
+  color: var(--text);
+  transition: transform 0.05s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* Primary (Add / Save / Login) */
+button.primary {
+  background-color: var(--primary);
+  color: white;
+  box-shadow: var(--shadow-soft);
+}
+button.primary:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Secondary (Cancel / Clear) */
+button.secondary {
+  background-color: #f1f5f7;
+  color: var(--primary);
+  border-color: var(--border);
+}
+button.secondary:hover {
+  background-color: #e8eef1;
+}
+
+/* Danger (Delete) */
+button.danger {
+  background-color: #d32f2f;
+  color: white;
+  box-shadow: var(--shadow-soft);
+}
+button.danger:hover {
+  background-color: #b71c1c;
+}
+
+/* Small helper */
+button + button {
+  margin-left: 8px;
+}
+
+/* ===== Forms ===== */
+label {
+  font-weight: 600;
+  color: #183033;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 9px 10px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: white;
+  color: var(--text);
+}
+
+input::placeholder {
+  color: #9aa8af;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: rgba(31, 138, 91, 0.6);
+  box-shadow: 0 0 0 4px rgba(31, 138, 91, 0.12);
+}
+
+/* ===== Tables ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+th,
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e9eef2;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background-color: #eef7f3; /* soft green tint */
+  color: #0f3d2e;
+  font-weight: 700;
+  border-bottom: 1px solid #d7efe4;
+}
+
+tbody tr:hover {
+  background: #fafcfd;
+}
+
+/* ===== Cards / Boxes ===== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+
+/* ===== Dialog ===== */
+dialog {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  max-width: 620px;
+  width: calc(100% - 32px);
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.35);
+}
+
+/* ===== HR ===== */
+hr {
+  border: none;
+  border-top: 1px solid #e6edf1;
+  margin: 18px 0;
+}
+
+/* ===== Login helpers ===== */
+.login-title {
+  text-align: center;
+  color: #0f3d2e;
+}
+
+.login-box {
+  max-width: 380px;
+  margin: 70px auto;
+  padding: 26px;
+  background: var(--surface);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}

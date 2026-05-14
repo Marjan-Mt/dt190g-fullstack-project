@@ -1,0 +1,16 @@
+.vitals-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+.vitals-table th,
+.vitals-table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+}
+
+.vitals-table thead th {
+  font-weight: 700;
+}

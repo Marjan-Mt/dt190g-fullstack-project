@@ -1,0 +1,166 @@
+<h2>Admin Vitals</h2>
+
+<button type="button" (click)="openAddDialog()">Add Vital</button>
+
+<!-- ADD VITAL dialog -->
+<dialog #addDialog>
+  <h3>Add Vital</h3>
+
+  <form [formGroup]="addForm" (ngSubmit)="onAddFromDialog()">
+    <label>
+      Patient:
+      <select formControlName="patient">
+        <option value="">-- select --</option>
+        <option *ngFor="let p of patients" [value]="p._id">
+          {{ p.externalPatientId }} ({{ p.gender ?? '-' }}, {{ p.age ?? '-' }})
+        </option>
+      </select>
+    </label>
+
+    <br /><br />
+
+    <label>
+      Heart Rate:
+      <input type="number" formControlName="heartRate" />
+    </label>
+    <br />
+
+    <label>
+      Respiratory Rate:
+      <input type="number" formControlName="respiratoryRate" />
+    </label>
+    <br />
+
+    <label>
+      BP:
+      <input type="number" placeholder="Systolic" formControlName="systolicBP" />
+      <input type="number" placeholder="Diastolic" formControlName="diastolicBP" />
+    </label>
+    <br />
+
+    <label>
+      Temp (°C):
+      <input type="number" step="0.01" formControlName="temperatureC" />
+    </label>
+    <br />
+
+    <label>
+      SpO₂:
+      <input type="number" step="0.01" formControlName="oxygenSaturation" />
+    </label>
+
+    <br /><br />
+
+    <button type="submit" [disabled]="addForm.invalid || adding">
+      {{ adding ? 'Adding...' : 'Add' }}
+    </button>
+
+    <button type="button" (click)="closeAddDialog()">Cancel</button>
+  </form>
+</dialog>
+
+<!-- EDIT VITAL dialog -->
+<dialog #editDialog>
+  <h3>Edit Vital</h3>
+
+  <!-- READ-ONLY INFO -->
+  <p>
+    <strong>Patient ID:</strong>
+    {{ editingVital?.patient?.externalPatientId ?? '-' }}
+  </p>
+
+  <p>
+    <strong>Current Temp (°C):</strong>
+    {{ fmtTemp(editingVital) }}
+    <br />
+    <strong>Current SpO₂:</strong>
+    {{ fmtSpO2(editingVital) }}
+  </p>
+
+  <hr />
+
+  <form [formGroup]="editForm" (ngSubmit)="onEditFromDialog()">
+    <label>
+      Heart Rate:
+      <input type="number" formControlName="heartRate" />
+    </label>
+    <br />
+
+    <label>
+      Respiratory Rate:
+      <input type="number" formControlName="respiratoryRate" />
+    </label>
+    <br />
+
+    <label>
+      BP:
+      <input type="number" placeholder="Systolic" formControlName="systolicBP" />
+      <input type="number" placeholder="Diastolic" formControlName="diastolicBP" />
+    </label>
+    <br />
+
+    <label>
+      Temp (°C):
+      <input type="number" step="0.01" formControlName="temperatureC" />
+    </label>
+    <br />
+
+    <label>
+      SpO₂:
+      <input type="number" step="0.01" formControlName="oxygenSaturation" />
+    </label>
+
+    <br /><br />
+
+    <button type="submit" [disabled]="editing">
+      {{ editing ? 'Saving...' : 'Save' }}
+    </button>
+
+    <button type="button" (click)="closeEditDialog()">Cancel</button>
+  </form>
+</dialog>
+
+<hr />
+
+<p *ngIf="loading">Loading...</p>
+<p *ngIf="errorMessage">{{ errorMessage }}</p>
+
+<table class="vitals-table" *ngIf="!loading && !errorMessage && vitals.length > 0">
+  <thead>
+    <tr>
+      <th>Patient</th>
+      <th>Heart Rate</th>
+      <th>Resp. Rate</th>
+      <th>BP</th>
+      <th>Temp</th>
+      <th>SpO₂</th>
+      <th>Measured At</th>
+      <th>Edit</th>
+      <th>Delete</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let v of vitals">
+      <td>{{ v.patient?.externalPatientId ?? '-' }}</td>
+      <td>{{ v.heartRate ?? '-' }}</td>
+      <td>{{ v.respiratoryRate ?? '-' }}</td>
+      <td>{{ v.systolicBP ?? '-' }}/{{ v.diastolicBP ?? '-' }}</td>
+      <td>{{ fmtTemp(v) }}</td>
+      <td>{{ fmtSpO2(v) }}</td>
+      <td>{{ v.measuredAt | date:'short' }}</td>
+
+      <td>
+        <button type="button" (click)="openEditDialog(v)">Edit</button>
+      </td>
+
+      <td>
+        <button type="button" (click)="deleteVital(v._id)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p *ngIf="!loading && !errorMessage && vitals.length === 0">
+  No vitals yet.
+</p>

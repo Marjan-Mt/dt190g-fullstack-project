@@ -1,0 +1,33 @@
+<nav class="main-nav" *ngIf="!loadingAuth">
+  <div class="nav-left">
+    <a routerLink="/monitor">Monitor</a>
+
+    <a routerLink="/admin/patients">
+      Admin Patients
+    </a>
+
+    <a routerLink="/admin/vitals">
+      Admin Vitals
+    </a>
+  </div>
+
+  <div class="nav-right">
+    <a *ngIf="!isLoggedIn" routerLink="/login">
+      Login
+    </a>
+
+    <button *ngIf="isLoggedIn" type="button" (click)="logout()">
+      Logout
+    </button>
+  </div>
+</nav>
+
+<hr />
+
+<router-outlet></router-outlet>
+
+<hr />
+
+<footer>
+  <p>DT190G – Project</p>
+</footer>

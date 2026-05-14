@@ -1,0 +1,114 @@
+<h2>Patients</h2>
+
+<!-- ADD PATIENT (INLINE) -->
+<div class="add-patient-box">
+  <h3>Add Patient</h3>
+
+  <form [formGroup]="addForm" (ngSubmit)="onAddInline()">
+    <div class="form-grid">
+      <label>
+        External Patient ID
+        <input type="number" formControlName="externalPatientId" />
+      </label>
+
+      <label>
+        Age
+        <input type="number" formControlName="age" />
+      </label>
+
+      <label>
+        Gender
+        <select formControlName="gender">
+          <option value="">-- select --</option>
+          <option value="male">male</option>
+          <option value="female">female</option>
+        </select>
+      </label>
+
+      <label>
+        Weight (kg)
+        <input type="number" formControlName="weightKg" />
+      </label>
+
+      <label>
+        Height (m)
+        <input type="number" step="0.01" formControlName="heightM" />
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="addForm.invalid || adding">
+        {{ adding ? 'Adding...' : 'Add' }}
+      </button>
+
+      <button type="button" (click)="resetAddForm()" [disabled]="adding">
+        Clear
+      </button>
+    </div>
+  </form>
+</div>
+
+<hr />
+
+<p *ngIf="loading">Loading...</p>
+<p *ngIf="errorMessage">{{ errorMessage }}</p>
+
+<ul *ngIf="!loading && !errorMessage">
+  <li *ngFor="let p of patients">
+    <strong>ID:</strong> {{ p.externalPatientId }} <br />
+    <strong>Age:</strong> {{ p.age ?? '-' }} <br />
+    <strong>Gender:</strong> {{ p.gender ?? '-' }} <br />
+    <strong>Weight:</strong> {{ p.weightKg ?? '-' }} <br />
+    <strong>Height:</strong> {{ p.heightM ?? '-' }} <br />
+
+    <button type="button" (click)="openEditDialog(p)">Edit</button>
+    <button type="button" (click)="deletePatient(p._id)">Delete</button>
+    <hr />
+  </li>
+</ul>
+<dialog #editDialog>
+  <h3>Edit Patient</h3>
+
+  <p>
+    <strong>External Patient ID:</strong>
+    {{ editingPatient?.externalPatientId ?? '-' }}
+  </p>
+
+  <form [formGroup]="editForm" (ngSubmit)="onEditFromDialog()">
+    <label>
+      Age:
+      <input type="number" formControlName="age" />
+    </label>
+    <br />
+
+    <label>
+      Gender:
+      <select formControlName="gender">
+        <option value="">-- select --</option>
+        <option value="male">male</option>
+        <option value="female">female</option>
+      </select>
+    </label>
+    <br />
+
+    <label>
+      Weight (kg):
+      <input type="number" formControlName="weightKg" />
+    </label>
+    <br />
+
+    <label>
+      Height (m):
+      <input type="number" step="0.01" formControlName="heightM" />
+    </label>
+    <br /><br />
+
+    <button type="submit" [disabled]="editing">
+      {{ editing ? 'Saving...' : 'Save' }}
+    </button>
+
+    <button type="button" (click)="closeEditDialog()" [disabled]="editing">
+      Cancel
+    </button>
+  </form>
+</dialog>
